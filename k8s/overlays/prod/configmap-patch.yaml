@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: execucao-config
+data:
+  LOG_LEVEL: 'info'
+  NEW_RELIC_APP_NAME: 'oficina-execucao-service-prod'
