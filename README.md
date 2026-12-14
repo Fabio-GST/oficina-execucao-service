@@ -159,6 +159,7 @@ Para usar DynamoDB/SNS/SQS (AWS ou LocalStack), troque `ARMAZEM_DRIVER=dynamodb`
 | `DYNAMODB_TABELA` | Tabela do serviço (driver `dynamodb`) |
 | `MENSAGERIA_DRIVER` | `memoria` (padrão) ou `aws` |
 | `SNS_TOPICO_ARN` · `SQS_FILA_URL` | Tópico de eventos e fila do serviço (driver `aws`) |
+| `SQS_DLQ_URL` | DLQ do serviço, medida para a telemetria (opcional) |
 | `JWT_SECRET` | Mesmo segredo do OS Service, que emite os tokens |
 | `NEW_RELIC_LICENSE_KEY` | Opcional; vazio desliga o agente e a propagação de trace |
 
@@ -235,3 +236,10 @@ Mesma stack da Fase 3 (New Relic): logs JSON com `x-request-id`, APM e o agente 
 (`traceparent`, `tracestate`, `newrelic`) é capturado quando a mensagem entra na caixa de saída,
 viaja como atributo da mensagem no SNS/SQS e é retomado no consumidor como continuação do mesmo
 trace.
+
+A cada minuto, o laço `filas` mede a fila do serviço e a sua DLQ (`GetQueueAttributes`) e registra
+o evento `FilaDeMensagens { servico: 'execucao', fila, visiveis, emProcessamento }`. O dashboard e
+os alertas de **mensagens na DLQ** e **fila acumulando** ficam no repositório `oficina-api`
+([`docs/observabilidade`](https://github.com/Fabio-GST/oficina-api/tree/homolog/docs/observabilidade)).
+A URL da DLQ chega pelo ConfigMap `oficina-infra` (`SQS_DLQ_URL`, lida do SSM pelo CD); a DLQ
+também tem um alarme do CloudWatch criado pelo Terraform deste repositório.

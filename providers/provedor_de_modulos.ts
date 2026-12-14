@@ -12,6 +12,7 @@ import {
 import { ProcessadorDeMensagens } from '#shared/use-cases/processador-de-mensagens'
 import { PublicarPendentes } from '#shared/use-cases/publicar-pendentes'
 import { ConsumirMensagens } from '#shared/use-cases/consumir-mensagens'
+import { MonitorarFilas, type FilaMonitorada } from '#shared/use-cases/monitorar-filas'
 import type { PublicadorDeMensagens } from '#shared/use-cases/caixa-de-saida'
 import { PublicadorEmMemoria } from '#shared/frameworks-drivers/mensageria/publicador-em-memoria'
 import { Trabalhador } from '#shared/frameworks-drivers/mensageria/trabalhador'
@@ -161,8 +162,29 @@ export default class ProvedorDeModulos {
         aoFalhar,
       }),
     ]
+
+    // Profundidade da fila e da DLQ para o painel e o alerta de mensagens na
+    // DLQ (etapa 8). Sem a URL da DLQ, mede só a fila principal.
+    const { MedidorSqs } = await import('#shared/frameworks-drivers/mensageria/medidor-sqs')
+    const { telemetria } = await import('#shared/frameworks-drivers/telemetria/fabrica')
+    const filas: FilaMonitorada[] = [
+      { papel: 'principal', medidor: new MedidorSqs(env.get('SQS_FILA_URL')!) },
+    ]
+    const dlq = env.get('SQS_DLQ_URL')
+    if (dlq) filas.push({ papel: 'dlq', medidor: new MedidorSqs(dlq) })
+    const monitorarFilas = new MonitorarFilas('execucao', filas, telemetria)
+    this.trabalhadores.push(
+      new Trabalhador('filas', () => monitorarFilas.executar(), {
+        intervaloMs: 60_000,
+        esperaAposErroMs: 60_000,
+        aoFalhar,
+      })
+    )
+
     for (const trabalhador of this.trabalhadores) trabalhador.iniciar()
-    logger.info('mensageria iniciada: publicador da caixa de saída e consumidor da fila')
+    logger.info(
+      'mensageria iniciada: publicador da caixa de saída, consumidor da fila e medição das filas'
+    )
   }
 
   /** Espera as rodadas em curso terminarem antes de o processo encerrar. */
