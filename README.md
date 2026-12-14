@@ -184,6 +184,21 @@ npm run coverage:sonar  # cobertura (lcov) medida sobre o build; falha abaixo de
 
 A análise estática e o Quality Gate rodam no **SonarCloud** a cada PR (`.github/workflows/ci.yml`).
 
+### Evidência de cobertura
+
+Medida em 14/12/2026 com `npm run coverage:sonar` sobre o build compilado (213 testes):
+
+| Métrica | Cobertura |
+| --- | --- |
+| Linhas | **99,18%** |
+| Instruções | 99,18% |
+| Funções | 99,18% |
+| Ramos | 97,16% |
+
+O CI repete essa medição a cada PR e push. Ele falha se a cobertura de linhas ficar abaixo de
+90%, publica o `lcov.info` como artefato (`cobertura-lcov`) e o envia ao SonarCloud, onde o
+Quality Gate também precisa passar. O requisito da Fase 4 é de 80%.
+
 ## Infraestrutura e deploy
 
 | Pasta | Conteúdo |
