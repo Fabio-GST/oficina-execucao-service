@@ -40,6 +40,6 @@ backend.hcl
 *.tfvars
 !*.tfvars.example
 
-# Especificação OpenAPI gerada no build (node ace docs:generate)
+# Especificação OpenAPI gerada no build (npm run docs:gerar)
 swagger.json
 swagger.yml

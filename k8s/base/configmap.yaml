@@ -1,0 +1,18 @@
+# Configuração não sensível. O que depende da infraestrutura do ambiente
+# (tabela, fila e tópico) vem do ConfigMap `execucao-infra`, que o pipeline de
+# deploy monta a partir do SSM; os segredos vêm do Secret `execucao-secrets`.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: execucao-config
+data:
+  TZ: 'UTC'
+  NODE_ENV: 'production'
+  HOST: '0.0.0.0'
+  PORT: '3333'
+  LOG_LEVEL: 'info'
+  AWS_REGION: 'us-east-1'
+  ARMAZEM_DRIVER: 'dynamodb'
+  MENSAGERIA_DRIVER: 'aws'
+  NODE_OPTIONS: '-r newrelic --import newrelic/esm-loader.mjs'
+  NEW_RELIC_APP_NAME: 'oficina-execucao-service'
