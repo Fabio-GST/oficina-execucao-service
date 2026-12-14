@@ -134,7 +134,7 @@ export default class ProvedorDeModulos {
     const { default: env } = await import('#start/env')
     if (env.get('MENSAGERIA_DRIVER', 'memoria') !== 'aws') return
 
-    const { default: logger } = await import('@adonisjs/core/services/logger')
+    const logger = await this.app.container.make('logger')
     const { FilaSqs } = await import('#shared/frameworks-drivers/mensageria/fila-sqs')
     const { rastreamento } = await import('#shared/frameworks-drivers/mensageria/fabrica')
     const c = this.app.container
