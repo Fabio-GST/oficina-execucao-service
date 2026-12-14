@@ -18,7 +18,7 @@ COPY . .
 # As variáveis são só para o framework iniciar; nenhuma vai para a imagem.
 RUN NODE_ENV=development PORT=3333 HOST=localhost LOG_LEVEL=silent \
     APP_KEY=chave-usada-apenas-durante-o-build JWT_SECRET=nao-usado-no-build \
-    node ace docs:generate
+    npm run docs:gerar
 RUN node ace build
 
 # --- Imagem de produção ---

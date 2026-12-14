@@ -18,6 +18,7 @@
     "test:functional": "node ace test functional",
     "test:coverage": "c8 node ace test unit",
     "coverage:sonar": "node scripts/gerar-cobertura.mjs",
+    "docs:gerar": "node --import=ts-node-maintained/register/esm bin/gerar-documentacao.ts",
     "lint": "eslint .",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit"

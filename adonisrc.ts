@@ -70,7 +70,7 @@ export default defineConfig({
   | Arquivos copiados para a pasta build sem passar pelo compilador. O
   | newrelic.cjs é lido pelo agente a partir do diretório de trabalho (/app).
   | O swagger.json é a especificação OpenAPI gerada antes do build
-  | (`node ace docs:generate`) e servida em produção.
+  | (`npm run docs:gerar`) e servida em produção.
   |
   */
   metaFiles: [

@@ -10,7 +10,7 @@
 |
 | As anotações só existem nos fontes TypeScript. Em desenvolvimento e nos
 | testes a especificação é gerada a cada requisição; em produção é servido o
-| arquivo `swagger.json` gravado antes do build por `node ace docs:generate`.
+| arquivo `swagger.json` gravado antes do build por `npm run docs:gerar`.
 |
 */
 
